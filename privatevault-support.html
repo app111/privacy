@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>支持 / Support — 隐私保险箱 PrivateVault</title>
+<style>
+  :root { --text: #1d1d1f; --sub: #6e6e73; --line: #e5e5ea; --accent: #5e5ce6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 64px; background: #fff; color: var(--text);
+         font: 16px/1.75 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .meta { color: var(--sub); font-size: 14px; margin-bottom: 28px; }
+  h2 { font-size: 20px; margin: 36px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  p, li { margin: 8px 0; }
+  ul { padding-left: 22px; }
+  .lead { font-size: 17px; }
+  dt { font-weight: 600; margin-top: 18px; }
+  dd { margin: 4px 0 0; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--sub); font-size: 14px; }
+  .switch { float: right; font-size: 14px; padding-top: 8px; }
+  .switch a { color: var(--accent); cursor: pointer; }
+  .switch a.on { color: var(--text); font-weight: 600; pointer-events: none; }
+  body[data-lang="zh"] .lang-en, body[data-lang="en"] .lang-zh { display: none; }
+  .warn { background: #fff8ed; border-left: 3px solid #f59e0b; padding: 12px 14px; margin: 16px 0; }
+</style>
+</head>
+<body data-lang="zh">
+<main>
+  <div class="switch"><a id="btn-zh">中文</a> · <a id="btn-en">English</a></div>
+
+  <div class="lang-zh">
+    <h1>支持</h1>
+    <p class="meta">隐私保险箱（PrivateVault）· 适用于版本 2.0</p>
+
+    <p class="lead">这是一个把照片和账户资料加密保存在你自己设备上的保险箱。没有账号，没有服务器，我们无法看到你的任何数据。</p>
+
+    <h2>一、忘记主密码怎么办</h2>
+    <div class="warn">
+      <p><strong>我们无法帮你找回。</strong>主密码只用于在本机派生解密密钥，应用不保存密码本身，也没有任何后门或找回通道。这是保护隐私的必然结果。</p>
+    </div>
+    <p>如果你还记得主密码但 Face ID 失效，可以直接用主密码解锁；如果连主密码也遗忘，卸载重装会清空全部数据，没有任何恢复途径。</p>
+
+    <h2>二、常见问题</h2>
+    <dl>
+      <dt>数据存在哪里？会不会上传？</dt>
+      <dd>全部存在本设备的应用沙盒内。照片和账户字段使用 AES-256-GCM 加密，密钥由你的主密码派生。应用没有任何网络请求，不联网、不上传。</dd>
+
+      <dt>为什么视频不像照片那样「加密」？</dt>
+      <dd>视频文件本身不做文件级加密，而是存放在 App 私有沙盒中，受应用锁与 iOS 文件保护。照片和账户记录则是逐块 AES-256-GCM 加密。我们如实区分，不宣称「所有数据都加密」。</dd>
+
+      <dt>从旧版本迁移数据，会删掉旧数据吗？</dt>
+      <dd>不会。迁移工具以只读方式打开旧数据库，把记录重新加密写入新库，绝不修改或删除旧文件。迁移是可选操作，你可以在首页「数据迁移」入口主动执行。</dd>
+
+      <dt>迁移时提示「无法解密，需重新录入」是什么意思？</dt>
+      <dd>很早期版本（1.0 / 1.1）创建的账户记录使用了更短的加密密钥，导致这部分历史数据无法还原。迁移工具会检测并如实标记，而不是静默丢弃。这类字段需要你手动重新录入一次。</dd>
+
+      <dt>换了新设备怎么恢复？</dt>
+      <dd>照片和账户没有云端同步。账户资料可以用「账户备份」导出为加密文件（.pvbak），在新设备上用同一主密码导入；照片和视频需要先导出到系统相册再自行转移。</dd>
+
+      <dt>专业版是订阅吗？</dt>
+      <dd>不是。专业版是一次性买断（非订阅），仅解锁账户备份与恢复。加密、应用锁、Face ID、数据迁移等核心安全功能永久免费。从旧版本迁移过数据的老用户会自动解锁，无需付费。</dd>
+
+      <dt>导入的照片在系统相册里还能看到吗？</dt>
+      <dd>导入保险箱后，照片会以加密形式存入保险箱内部存储。导出时才会解密写入系统相册。如果你希望原件不在系统相册留副本，需要自行从系统相册删除。</dd>
+
+      <dt>相册上的「锁」图标是什么意思？</dt>
+      <dd>那是从旧版本迁移过来的历史标记，新版没有相册级独立密码，真正的安全边界是 App 级主密码 + Face ID。该标记不参与任何权限判断。</dd>
+    </dl>
+
+    <h2>三、恢复购买</h2>
+    <ul>
+      <li>换设备或重装后：应用内「账户备份」页 → 恢复购买，使用同一个 Apple ID。</li>
+      <li>退款由 Apple 处理，请前往 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 提交。</li>
+    </ul>
+
+    <h2>四、反馈时请一并说明</h2>
+    <ul>
+      <li>版本号（设置 → 关于）、机型与 iOS 版本。</li>
+      <li>具体操作步骤和看到的现象。</li>
+      <li>如果涉及迁移，说明旧版本号以及迁移报告里的失败项数量。</li>
+      <li><strong>请勿在邮件中发送你的主密码或任何真实私密数据。</strong></li>
+    </ul>
+
+    <h2>五、联系我们</h2>
+    <address><a href="mailto:app111@126.com">app111@126.com</a></address>
+    <p>工作日 7 天内回复。</p>
+
+    <footer>
+      相关页面：<a href="privatevault-privacy.html">隐私政策 / Privacy Policy</a> ·
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 软件许可协议（标准 EULA）</a><br>
+      © 2026 PrivateVault
+    </footer>
+  </div>
+
+  <div class="lang-en">
+    <h1>Support</h1>
+    <p class="meta">PrivateVault · Applies to version 2.0</p>
+
+    <p class="lead">A vault that keeps your photos and account details encrypted on your own device. No account, no server — we cannot see any of your data.</p>
+
+    <h2>1. If you forget your passcode</h2>
+    <div class="warn">
+      <p><strong>We cannot recover it for you.</strong> Your passcode is only used to derive the decryption key on this device. The app never stores the passcode itself, and there is no backdoor or recovery channel. That is the price of real privacy.</p>
+    </div>
+    <p>If you remember the passcode but Face ID fails, unlock with the passcode directly. If the passcode is lost, reinstalling wipes all data — there is no recovery path.</p>
+
+    <h2>2. Common questions</h2>
+    <dl>
+      <dt>Where is my data stored? Is anything uploaded?</dt>
+      <dd>Everything stays inside the app sandbox on this device. Photos and account fields are encrypted with AES-256-GCM, with keys derived from your passcode. The app makes no network requests at all.</dd>
+
+      <dt>Why aren't videos encrypted like photos?</dt>
+      <dd>Video files are not file-encrypted. They live in the app's private sandbox, protected by the app lock and iOS file protection. Photos and account records are encrypted chunk-by-chunk with AES-256-GCM. We distinguish the two honestly rather than claiming everything is encrypted.</dd>
+
+      <dt>Does migration delete my old data?</dt>
+      <dd>No. The migration tool opens the legacy database strictly read-only, re-encrypts each record into the new vault, and never modifies or deletes the original files. Migration is opt-in, from the "Data Migration" entry on the Home screen.</dd>
+
+      <dt>What does "cannot decrypt, please re-enter" mean?</dt>
+      <dd>Account records created by very old versions (1.0 / 1.1) used a shorter encryption key, so those historical records cannot be restored. The tool detects them and marks them honestly instead of silently dropping them. You will need to re-enter those fields once.</dd>
+
+      <dt>How do I move to a new device?</dt>
+      <dd>There is no cloud sync. Account data can be exported as an encrypted .pvbak backup ("Account Backup") and imported on the new device with the same passcode. Photos and videos need to be exported to the system photo library and transferred by you.</dd>
+
+      <dt>Is Pro a subscription?</dt>
+      <dd>No. Pro is a one-time non-consumable purchase that unlocks account backup &amp; restore only. Encryption, app lock, Face ID and migration stay free forever. Users who migrated from the earlier version get Pro automatically.</dd>
+
+      <dt>Can I still see imported photos in the system library?</dt>
+      <dd>Photos are stored encrypted inside the vault after import. They are only decrypted into the system library when you export them. If you want no copy left in the system library, delete the originals there yourself.</dd>
+
+      <dt>What is the lock badge on an album?</dt>
+      <dd>It is a legacy marker migrated from the earlier version. The new app has no per-album password; the real boundary is the app-level passcode plus Face ID. The badge does not gate any access.</dd>
+    </dl>
+
+    <h2>3. Restore purchases</h2>
+    <ul>
+      <li>After reinstalling or switching devices: Account Backup screen → Restore Purchases, using the same Apple ID.</li>
+      <li>Refunds are handled by Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</li>
+    </ul>
+
+    <h2>4. When reporting an issue, please include</h2>
+    <ul>
+      <li>Version (Settings → About), device model and iOS version.</li>
+      <li>The exact steps and what you saw.</li>
+      <li>If it involves migration: the legacy version number and the failure count in the migration report.</li>
+      <li><strong>Never send your passcode or any real private data by email.</strong></li>
+    </ul>
+
+    <h2>5. Contact</h2>
+    <address><a href="mailto:app111@126.com">app111@126.com</a></address>
+    <p>Replies within 7 business days.</p>
+
+    <footer>
+      Related: <a href="privatevault-privacy.html">Privacy Policy</a> ·
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a><br>
+      © 2026 PrivateVault
+    </footer>
+  </div>
+</main>
+
+<script>
+  const body = document.body;
+  const btnZh = document.getElementById('btn-zh');
+  const btnEn = document.getElementById('btn-en');
+  function setLang(lang) {
+    body.dataset.lang = lang;
+    btnZh.classList.toggle('on', lang === 'zh');
+    btnEn.classList.toggle('on', lang === 'en');
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    try { localStorage.setItem('pv-lang', lang); } catch (e) {}
+  }
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+  let saved = null;
+  try { saved = localStorage.getItem('pv-lang'); } catch (e) {}
+  setLang(saved || (navigator.language.startsWith('zh') ? 'zh' : 'en'));
+</script>
+</body>
+</html>

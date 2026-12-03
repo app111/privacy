@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>隐私政策 / Privacy Policy — 隐私保险箱 PrivateVault</title>
+<style>
+  :root { --text: #1d1d1f; --sub: #6e6e73; --line: #e5e5ea; --accent: #5e5ce6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 20px 64px; background: #fff; color: var(--text);
+         font: 16px/1.75 -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  .meta { color: var(--sub); font-size: 14px; margin-bottom: 28px; }
+  h2 { font-size: 20px; margin: 36px 0 12px; padding-top: 20px; border-top: 1px solid var(--line); }
+  p, li { margin: 8px 0; }
+  ul { padding-left: 22px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--sub); font-weight: 600; font-size: 13px; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .lead { font-size: 17px; }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--sub); font-size: 14px; }
+  .switch { float: right; font-size: 14px; padding-top: 8px; }
+  .switch a { color: var(--accent); cursor: pointer; }
+  .switch a.on { color: var(--text); font-weight: 600; pointer-events: none; }
+  body[data-lang="zh"] .lang-en, body[data-lang="en"] .lang-zh { display: none; }
+</style>
+</head>
+<body data-lang="zh">
+<main>
+  <div class="switch"><a id="btn-zh">中文</a> · <a id="btn-en">English</a></div>
+
+  <div class="lang-zh">
+    <h1>隐私政策</h1>
+    <p class="meta">隐私保险箱（PrivateVault）<br>
+    最近更新：2026 年 12 月 3 日 · 适用于版本 2.0 及之后</p>
+
+    <p class="lead">隐私保险箱不收集你的数据。照片、视频和账户资料全部只保存在你自己的设备上，不上传、不同步、不共享。应用没有任何网络请求，没有账号系统，也没有服务器。</p>
+    <p>本应用由个人开发者开发并运营。</p>
+
+    <h2>一、我们不会做的事</h2>
+    <ul>
+      <li>不接入任何第三方统计、崩溃分析、广告或推送 SDK。应用内没有广告位。</li>
+      <li>不申请 App 跟踪授权（不读取 IDFA），不申请通讯录、麦克风或定位权限。</li>
+      <li>不收集设备标识符、使用行为、崩溃日志或任何可用于画像的信息。</li>
+      <li>不存储也不传输你的面容信息。Face ID 由系统在本机校验，面容数据始终留在设备的安全隔区。</li>
+      <li>不保存你的主密码。密码只用于在本机派生出解密密钥，应用无法还原密码本身。</li>
+    </ul>
+
+    <h2>二、数据存在哪里</h2>
+    <table>
+      <tr><th>数据</th><th>存放位置与说明</th></tr>
+      <tr><td>照片与缩略图</td><td>仅存于本设备应用沙盒，使用 AES-256-GCM 分块加密。密钥由主密码经 PBKDF2-HMAC-SHA256（600,000 次迭代）派生。</td></tr>
+      <tr><td>账户资料</td><td>仅存于本设备应用沙盒，每个字段独立使用 AES-256-GCM 加密。</td></tr>
+      <tr><td>视频</td><td>仅存于本设备应用沙盒的独立目录。<strong>视频文件本身不做文件级加密</strong>，依靠应用锁与 iOS 文件保护。</td></tr>
+      <tr><td>元数据（相册名、备注等）</td><td>仅存于本设备应用沙盒的加密元数据文件中。</td></tr>
+      <tr><td>专业版购买状态</td><td>由 App Store 的 StoreKit 在本机校验。我们不获取也不上传你的交易信息，没有服务端可供查询。</td></tr>
+      <tr><td>账户备份文件（.pvbak）</td><td>由你主动导出时生成，使用主密码派生的独立密钥加密。文件保存在你选择的位置，本应用不持有副本。</td></tr>
+    </table>
+
+    <h2>三、申请了哪些权限</h2>
+    <p>用到哪项能力才申请哪项权限，拒绝任何一项都不影响其余功能。</p>
+    <table>
+      <tr><th>权限</th><th>用途</th></tr>
+      <tr><td>照片图库（读取）</td><td>只在你主动导入照片时使用，读取你选中的图片。不扫描、不上传整个相册。</td></tr>
+      <tr><td>照片图库（添加）</td><td>只在你主动导出时使用，把解密后的照片写入系统相册。</td></tr>
+      <tr><td>相机</td><td>只在你选择拍摄新照片存入保险箱时使用。画面仅保存到保险箱加密存储，不上传。</td></tr>
+      <tr><td>Face ID / 设备密码</td><td>只在解锁保险箱时校验，由系统在本机完成。面容数据始终留在设备的安全隔区。</td></tr>
+    </table>
+    <p>上述权限全部通过 iOS 系统弹窗向你请求，你可以随时在「设置 → 隐私与安全性」中撤回。</p>
+
+    <h2>四、专业版与 App Store 购买</h2>
+    <p>专业版为一次性购买（非订阅），仅解锁账户备份与恢复。加密、应用锁、Face ID、数据迁移等核心安全功能永久免费。</p>
+    <p>付款与账单由 Apple 处理，账单信息（包括你的 Apple ID 与购买记录）由 Apple 收集和管理，我们不获取你的信用卡号或账单地址，也不会上传任何交易信息。</p>
+    <p>买断没有续费，不存在自动扣款。退款请通过 <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a> 向 Apple 申请。</p>
+
+    <h2>五、旧版本数据迁移</h2>
+    <p>若你的设备上存在旧版本（1.0 / 1.2）保存的数据，应用会提供一个可选的数据迁移入口。迁移全程在本机完成：</p>
+    <ul>
+      <li>以只读方式打开旧数据库，<strong>不修改、不删除</strong>任何旧文件；</li>
+      <li>把每条记录重新用 AES-256-GCM 加密后写入新库；</li>
+      <li>不读取、不上传旧数据中的任何内容。</li>
+    </ul>
+    <p>需要说明的是：早期版本（1.0 / 1.1）创建的账户记录使用了更短的加密密钥，这部分历史数据可能无法解密。迁移工具会检测并明确标记，而不是静默丢弃，你可以在应用内看到并将需要补录的字段重新录入。</p>
+
+    <h2>六、如何删除你的数据</h2>
+    <ul>
+      <li>应用内：删除单张照片、视频、账户记录或整个相册，对应数据会立即从本机移除。</li>
+      <li>卸载应用会把沙盒内的全部数据一并移除。</li>
+      <li>我们没有服务器数据可以为你删除。购买记录的查询与删除请通过 Apple 处理，见 <a href="https://www.apple.com/legal/privacy/">Apple 隐私政策</a>。</li>
+    </ul>
+
+    <h2>七、未成年人</h2>
+    <p>本应用不面向儿童，不收集任何用户身份信息，因此不存在需要代表监护人处理的儿童数据。</p>
+
+    <h2>八、政策变更</h2>
+    <p>如果政策发生变化，我们会更新本页的「最近更新」日期，并随应用版本发布说明。继续使用即表示你了解更新后的政策。</p>
+
+    <h2>九、联系我们</h2>
+    <p>有任何隐私方面的问题或建议，请写信到 <a href="mailto:app111@126.com">app111@126.com</a>，我们会在 7 个工作日内回复。</p>
+
+    <footer>
+      相关页面：<a href="privatevault-support.html">技术支持 / Support</a> ·
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple 软件许可协议（标准 EULA）</a><br>
+      © 2026 PrivateVault
+    </footer>
+  </div>
+
+  <div class="lang-en">
+    <h1>Privacy Policy</h1>
+    <p class="meta">PrivateVault<br>
+    Last updated: December 3, 2026 · Applies to version 2.0 and later</p>
+
+    <p class="lead">PrivateVault does not collect your data. Photos, videos and account details stay only on your own device. They are never uploaded, synced, or shared. The app makes no network requests, has no account system, and has no server.</p>
+    <p>The app is built and operated by an individual developer.</p>
+
+    <h2>1. What we never do</h2>
+    <ul>
+      <li>We do not include any third-party analytics, crash reporting, advertising, or push SDKs. There are no ad slots in the app.</li>
+      <li>We do not request App Tracking Transparency permission (no IDFA), and we do not request contacts, microphone, or location access.</li>
+      <li>We do not collect device identifiers, usage behavior, crash logs, or any profiling information.</li>
+      <li>We do not store or transmit your face data. Face ID is verified by the system on this device; face data always stays in the device's Secure Enclave.</li>
+      <li>We never store your passcode. It is used only to derive the decryption key on your device; the app cannot recover the passcode itself.</li>
+    </ul>
+
+    <h2>2. Where data lives</h2>
+    <table>
+      <tr><th>Data</th><th>Location and notes</th></tr>
+      <tr><td>Photos and thumbnails</td><td>Stored only in the app sandbox on this device, encrypted with AES-256-GCM in chunks. Keys are derived from your passcode via PBKDF2-HMAC-SHA256 (600,000 iterations).</td></tr>
+      <tr><td>Account details</td><td>Stored only in the app sandbox, with every field individually encrypted using AES-256-GCM.</td></tr>
+      <tr><td>Videos</td><td>Stored only in a dedicated directory of the app sandbox. <strong>Video files are not file-encrypted</strong>; they rely on the app lock and iOS file protection.</td></tr>
+      <tr><td>Metadata (album names, notes)</td><td>Stored only in the encrypted metadata file inside the app sandbox.</td></tr>
+      <tr><td>Pro purchase status</td><td>Verified locally by StoreKit. We never receive or upload your transaction details, and there is no server to query.</td></tr>
+      <tr><td>Account backup files (.pvbak)</td><td>Created only when you export them, encrypted with a separate key derived from your passcode. The file lives wherever you choose to save it; we keep no copy.</td></tr>
+    </table>
+
+    <h2>3. Permissions we request</h2>
+    <p>We request a permission only for the feature that needs it. Declining any of them does not affect the rest of the app.</p>
+    <table>
+      <tr><th>Permission</th><th>Purpose</th></tr>
+      <tr><td>Photo Library (read)</td><td>Used only when you import photos, to read the items you pick. We never scan or upload your library.</td></tr>
+      <tr><td>Photo Library (add)</td><td>Used only when you export, to write decrypted photos into the system library.</td></tr>
+      <tr><td>Camera</td><td>Used only when you choose to capture a new photo into the vault. The image is saved into encrypted vault storage and never uploaded.</td></tr>
+      <tr><td>Face ID / device passcode</td><td>Verified only when unlocking the vault, entirely on-device. Face data always stays in the Secure Enclave.</td></tr>
+    </table>
+    <p>All permissions are requested through standard iOS prompts and can be revoked at any time in Settings → Privacy &amp; Security.</p>
+
+    <h2>4. Pro and App Store purchase</h2>
+    <p>Pro is a one-time purchase (not a subscription) that unlocks account backup &amp; restore only. Encryption, app lock, Face ID and migration stay free forever.</p>
+    <p>Payment and billing are handled by Apple. Billing information (including your Apple ID and purchase history) is collected and managed by Apple. We never receive your card number or billing address, and we do not upload any transaction information.</p>
+    <p>There is no renewal and no recurring charge. For refunds, contact Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+
+    <h2>5. Migrating data from the earlier version</h2>
+    <p>If your device contains data saved by the earlier version (1.0 / 1.2), the app offers an optional migration entry. Everything happens on-device:</p>
+    <ul>
+      <li>The legacy database is opened strictly read-only; <strong>no old file is modified or deleted</strong>;</li>
+      <li>Each record is re-encrypted with AES-256-GCM into the new vault;</li>
+      <li>Nothing in the legacy data is read out or uploaded anywhere.</li>
+    </ul>
+    <p>To be transparent: account records created by very old versions (1.0 / 1.1) used a shorter encryption key, so some of that historical data may be undecryptable. The migration tool detects and clearly marks such fields instead of silently dropping them; you can see them in the app and re-enter what is needed.</p>
+
+    <h2>6. How to delete your data</h2>
+    <ul>
+      <li>In-app: delete individual photos, videos, account records or whole albums and the data is removed from this device immediately.</li>
+      <li>Deleting the app removes everything in its sandbox.</li>
+      <li>We hold no server-side data to delete on your behalf. For purchase records, contact Apple — see <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>7. Children</h2>
+    <p>This app is not directed at children and collects no user identity information, so there is no children's data requiring guardian action.</p>
+
+    <h2>8. Changes to this policy</h2>
+    <p>If the policy changes, we will update the "last updated" date on this page and mention it in the app release notes. Continued use means you acknowledge the updated policy.</p>
+
+    <h2>9. Contact</h2>
+    <p>For any privacy question or suggestion, email <a href="mailto:app111@126.com">app111@126.com</a>. We reply within 7 business days.</p>
+
+    <footer>
+      Related: <a href="privatevault-support.html">Support</a> ·
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a><br>
+      © 2026 PrivateVault
+    </footer>
+  </div>
+</main>
+
+<script>
+  const body = document.body;
+  const btnZh = document.getElementById('btn-zh');
+  const btnEn = document.getElementById('btn-en');
+  function setLang(lang) {
+    body.dataset.lang = lang;
+    btnZh.classList.toggle('on', lang === 'zh');
+    btnEn.classList.toggle('on', lang === 'en');
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+    try { localStorage.setItem('pv-lang', lang); } catch (e) {}
+  }
+  btnZh.addEventListener('click', () => setLang('zh'));
+  btnEn.addEventListener('click', () => setLang('en'));
+  let saved = null;
+  try { saved = localStorage.getItem('pv-lang'); } catch (e) {}
+  setLang(saved || (navigator.language.startsWith('zh') ? 'zh' : 'en'));
+</script>
+</body>
+</html>
