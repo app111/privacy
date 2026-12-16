@@ -34,7 +34,7 @@ em { color: #5F6368; }
 <p class="subtitle">Slate is a personal scheduling assistant that turns a sentence into a schedule item and calls you about the moments that matter. This policy explains what data the app handles and why.</p>
 
 <div class="card">
-<strong>Short version.</strong> Your captured text and schedule stay on this device by default. Slate parses on device first. Cloud parsing is optional, off unless you configure a DeepSeek API key, and only sends the raw captured text to DeepSeek when on-device confidence is low. There are no accounts, no advertising, no analytics, and no tracking.
+<strong>Short version.</strong> Your captured text and schedule stay on this device by default. Slate parses on device first. Cloud parsing is optional and off unless you configure a DeepSeek API key. With a key, only low-confidence captures are sent by default; if you turn on <strong>Prefer DeepSeek</strong> in Settings, every capture is sent to DeepSeek for parsing first. Only raw captured text is ever sent. There are no accounts, no advertising, no analytics, and no tracking.
 </div>
 
 <h2>1. Information We Handle</h2>
@@ -51,8 +51,8 @@ em { color: #5F6368; }
 <h2>3. On-Device Processing (Default)</h2>
 <p>Slate parses every capture on this iPhone first: dates and times via <strong>Apple's NSDataDetector</strong>, plus small local templates for reminder wording. This path is entirely on device; nothing leaves your phone. Speech recognition uses <strong>SFSpeechRecognizer with on-device recognition</strong> where supported. Screenshot text is read on device with <strong>Apple's Vision framework</strong>.</p>
 
-<h2>4. Optional Cloud Fallback (DeepSeek)</h2>
-<p>If you choose to configure a <strong>DeepSeek API key</strong> and on-device parsing confidence is low, Slate sends the <strong>raw captured text</strong> to <strong>api.deepseek.com</strong> for parsing only. The request is made directly from your device to DeepSeek under your own API key; Slate's developer does not receive or store it. This behavior is off and unavailable unless you provide a key. DeepSeek's own privacy practices govern that request; please review DeepSeek's policy before enabling it.</p>
+<h2>4. Optional DeepSeek Parsing</h2>
+<p>If you choose to configure a <strong>DeepSeek API key</strong>, Slate can send the <strong>raw captured text</strong> to <strong>api.deepseek.com</strong> for parsing only. By default this happens only when on-device parsing confidence is low. In Settings you can turn on <strong>Prefer DeepSeek</strong>, which sends every capture to DeepSeek first and falls back to on-device parsing if the request fails. The request is made directly from your device to DeepSeek under your own API key; Slate's developer does not receive or store it. DeepSeek is never used for speech recognition, screenshot OCR, or stored schedule data. This behavior is off and unavailable unless you provide a key. DeepSeek's own privacy practices govern that request; please review DeepSeek's policy before enabling it.</p>
 
 <h2>5. Local Storage</h2>
 <p>Schedule items are stored in the app's Documents directory as a local JSON file. Usage counters and preferences are kept in UserDefaults. All of this data lives on your device. Deleting the app removes it. You can also delete individual items from the Reminders tab.</p>
@@ -71,7 +71,7 @@ em { color: #5F6368; }
 
 <h2>10. Your Choices</h2>
 <ul>
-  <li>Use on-device parsing only — simply do not configure an API key.</li>
+  <li>Use on-device parsing only — leave <strong>Prefer DeepSeek</strong> off, or simply do not configure an API key.</li>
   <li>Turn off notifications in iOS Settings.</li>
   <li>Revoke microphone or speech access in iOS Settings at any time.</li>
   <li>Delete individual schedule items, or delete the app to remove all local data.</li>
